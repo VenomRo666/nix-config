@@ -5,15 +5,15 @@
     enable = true;
 
     signing = {
-      key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBw3EL4OczY1V0EpcA1UUE8ovsDbf1WS3TOQvFsGH+1G";
+      key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBr0x2Gzl1cNUjmsQdoNnTATZypJjmlatcC+hgYYK5ie";
       signByDefault = true;
       format = "ssh";
     };
 
     settings = {
       user = {
-        name = "Sebastian Aranguiz";
-        email = "sarang575@gmail.com";
+        name = "Rodrigo Hernández";
+        email = "rodrigo15_4088@hotmail.com";
       };
 
       core = {

@@ -1,5 +1,5 @@
 {
-  description = "Home Manager configuration of snake575";
+  description = "Home Manager configuration of VenomRo666";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -30,17 +30,17 @@
     in
     {
       homeConfigurations = {
-        snake575 = lib.homeManagerConfiguration {
+        rodri = lib.homeManagerConfiguration {
           pkgs = pkgsFor.x86_64-linux;
           modules = [ ./home/linux.nix ];
         };
-        "snake575@NOMAD-X670" = lib.homeManagerConfiguration {
+        "rodri@STRIX" = lib.homeManagerConfiguration {
           pkgs = pkgsFor.x86_64-linux;
           modules = [ ./home/wsl.nix ];
         };
-        "snake575@NOMAD-MacBook" = lib.homeManagerConfiguration {
-          pkgs = pkgsFor.aarch64-darwin;
-          modules = [ ./home/macos.nix ];
+        "rodri@X670" = lib.homeManagerConfiguration {
+          pkgs = pkgsFor.x86_64-linux;
+          modules = [ ./home/wsl.nix ];
         };
       };
       devShells = forEachSystem (pkgs: import ./shell.nix { inherit pkgs; });

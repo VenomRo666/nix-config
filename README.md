@@ -11,7 +11,7 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
 Clone this repo to `~/.config/home-manager`
 
 ```bash
-nix run nixpkgs#git -- clone https://github.com/snake575/nix-config.git $HOME/.config/home-manager
+nix run nixpkgs#git -- clone https://github.com/VenomRo666/nix-config.git $HOME/.config/home-manager
 
 
 ```
@@ -28,10 +28,4 @@ Change the default shell to `zsh`
 echo $(which zsh) | sudo tee -a /etc/shells
 
 sudo chsh -s $(which zsh) $(whoami)
-```
-
-Copy Ghostty terminfo to a remote machine
-
-```bash
-infocmp -x | ssh YOUR-SERVER -- tic -x -
 ```

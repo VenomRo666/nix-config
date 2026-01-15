@@ -17,8 +17,8 @@
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
-  home.username = "snake575";
-  home.homeDirectory = lib.mkDefault "/home/snake575";
+  home.username = "rodri";
+  home.homeDirectory = lib.mkDefault "/home/rodri";
 
   home.packages = with pkgs; [
     # System

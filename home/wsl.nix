@@ -13,7 +13,7 @@
       };
       gpg = {
         # 1Password SSH signing agent (WSL path)
-        ssh.program = "/mnt/c/Program Files/1Password/app/8/op-ssh-sign-wsl";
+        ssh.program = "/mnt/c/Users/rodri/AppData/Local/Microsoft/WindowsApps/op-ssh-sign.exe";
       };
     };
   };
