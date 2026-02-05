@@ -38,7 +38,7 @@
           pkgs = pkgsFor.x86_64-linux;
           modules = [ ./home/wsl.nix ];
         };
-        "rodri@X670" = lib.homeManagerConfiguration {
+        "rodri@X670E" = lib.homeManagerConfiguration {
           pkgs = pkgsFor.x86_64-linux;
           modules = [ ./home/wsl.nix ];
         };
