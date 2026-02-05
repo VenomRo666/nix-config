@@ -26,6 +26,7 @@ Change the default shell to `zsh`
 
 ```bash
 echo $(which zsh) | sudo tee -a /etc/shells
-
+```
+```bash
 sudo chsh -s $(which zsh) $(whoami)
 ```
