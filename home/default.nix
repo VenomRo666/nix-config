@@ -22,7 +22,7 @@
 
   home.packages = with pkgs; [
     # System
-    neofetch
+    fastfetch
     _7zz
     dnsutils
 
@@ -44,9 +44,11 @@
   home.sessionVariables = {
     BUN_INSTALL = "$HOME/.bun";
     PNPM_HOME = "$HOME/.local/share/pnpm";
+    NPM_CONFIG_PREFIX = "$HOME/.npm-global";
   };
 
   home.sessionPath = [
+    "$HOME/.npm-global/bin" # npm global packages
     "$HOME/.bun/bin" # bun global packages
     "$HOME/.local/share/pnpm" # pnpm global packages
     "$HOME/.local/bin" # user-local binaries (e.g. Claude Code installer)
