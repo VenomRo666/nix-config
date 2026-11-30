@@ -27,7 +27,7 @@
     dnsutils
 
     # Development
-    nodejs_24
+    nodejs_26
     pnpm
     bun
     python3
