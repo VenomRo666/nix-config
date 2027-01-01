@@ -1,12 +1,31 @@
-{ config, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   # nh: nix helper CLI
   programs.nh = {
-    enable = false; # TODO: disabled pending nh fix for WSL PATH spaces (see issue https://github.com/nix-community/nh/issues/421)
-    # keep config ready to re-enable once upstream fixes sudo/env PATH handling
+    enable = true;
     clean.enable = true;
-    clean.extraArgs = "--keep-since 7d --keep 3";
-    flake = "${config.home.homeDirectory}/.config/home-manager";
+    # Keep rollback points and leave project-owned roots to their worktrees.
+    clean.extraArgs = [
+      "--keep-since"
+      "7d"
+      "--keep"
+      "3"
+      "--no-gcroots"
+      "--no-direnv"
+    ];
+    homeFlake = "${config.home.homeDirectory}/.config/home-manager";
+  };
+
+  home.shellAliases.nix-clean = "nh clean user ${lib.escapeShellArgs config.programs.nh.clean.extraArgs}";
+
+  # The systemd user manager doesn't inherit the login shell's Nix PATH.
+  systemd.user.services.nh-clean = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    Service.Environment = [ "PATH=/nix/var/nix/profiles/default/bin:/usr/bin:/bin" ];
   };
 }
