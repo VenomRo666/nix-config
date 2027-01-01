@@ -54,10 +54,6 @@
     "$HOME/.local/bin" # user-local binaries (e.g. Claude Code installer)
   ];
 
-  home.shellAliases = {
-    nix-clean = "nix-collect-garbage -d";
-  };
-
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   # https://nixos.org/manual/nixos/unstable/release-notes.html
   home.stateVersion = "26.05";
